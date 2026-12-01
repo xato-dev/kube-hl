@@ -38,24 +38,12 @@ flowchart TB
 | Topology | Stacked etcd, all nodes control plane + worker |
 | Runtime | CRI-O, systemd cgroup driver |
 | Network | 10.78.32.0/24, DNS 1.1.1.1 / 9.9.9.9 / 208.67.222.222 |
-| CNI | TBC |
-
-Full details are in [docs/00-lab-overview.md](docs/00-lab-overview.md).
-
-## Documentation
-
-| Step | Doc |
-|---|---|
-| 0 | [Lab overview and spec](docs/00-lab-overview.md) |
-| 1 | [Hyper-V networking](docs/01-hyperv-networking.md) |
-| 2 | [Fedora node prep](docs/02-fedora-node-prep.md) |
-| 3 | [kubeadm bootstrap](docs/03-kubeadm-bootstrap.md) |
-| - | [Troubleshooting](docs/troubleshooting.md) |
+| CNI | Calico |
 
 ## Progress
 
 - [x] Lab design and spec
-- [ ] Hyper-V NAT network and VM template
+- [x] Hyper-V NAT network and VM template
 - [ ] Fedora node prep (swap, SELinux, firewalld, CRI-O)
 - [ ] kubeadm HA bootstrap
 - [ ] CNI installed
