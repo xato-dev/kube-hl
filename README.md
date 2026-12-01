@@ -50,5 +50,3 @@ flowchart TB
 - [ ] etcd snapshot and restore
 - [ ] Cluster upgrade
 - [ ] CKA module notes
-
-## Repository layout
