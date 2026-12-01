@@ -131,4 +131,6 @@ foreach ($name in $nodes)
     Set-VMNetworkAdapter -VMName $name -MacAddressSpoofing On
 
     Write-Host "[!] $name has been created"
+    Start-VM $name
+    Write-Host "[!] $name has started"
 }
