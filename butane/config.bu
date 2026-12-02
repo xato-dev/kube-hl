@@ -4,7 +4,7 @@ passwd:
   users:
     - name: core
       ssh_authorized_keys:
-        - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAUpU9Rtpy5KSZmn82O0aJ7F9ZlWYfkCm1vRaA0aSXaq azuread\bobbycox@BOBBY
+        - 
       groups:
         - wheel
 
