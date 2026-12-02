@@ -62,7 +62,7 @@ whisker             True        False         False      21m     All objects ava
 
 ## Root Cause
 
-Calico creates an **Installation** resource in Kubernetes which is titled **default**, this can be found by doing `kubectl get installation default -o yaml` for a detailed overview of the configuration. This file is generated to configure cluster wide settings so when the configuration cannot be completed due to a read only path, this error appears.
+Calico creates an **Installation** resource in Kubernetes which is titled **default**, this can be found by doing `kubectl get installation default -o yaml` for a detailed overview of the configuration. This file is generated to configure cluster wide settings so when the configuration cannot be completed due to a read only path, this error appears. /usr is an immutable read-only directory in CoreOS however, /opt is not and can be used for this use case.
 
 ## Diagnostic Steps
 
