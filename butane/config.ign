@@ -45,7 +45,7 @@
         "path": "/etc/NetworkManager/system-connections/primary.nmconnection",
         "contents": {
           "compression": "gzip",
-          "source": "data:;base64,H4sIAAAAAAAC/0TLQaqDQBCE4X2fwgu8fs5EokHmHFmIi8apxIHYythJ8PZBN/JTUJuvG2ZVDJZm7SnFABtLsm3B/pAVRkkN+SED/lQmhHvKiMXJCkfUpeVT9SQxZqyrC67kuuGL5+rfVxR1DY6P2hsftb5s+Fqz935fS08xfGU7paMJNs4xTKJvedEvAAD//7QU0aypAAAA"
+          "source": "data:;base64,H4sIAAAAAAAC/0SN0WqFMAxA3/MV9wfsbCdXh/Q79iA+BBO1YFOpccO/H1NEDnk5STjdkER40JCkh0D+O2Sm1yNfFvRY2bPOnIUVgijnEQcuBOPpS4DuXvcAXVh/qh6QKPO2WW9LUzfm05nqw1VAsnlrTtovc9K6sjHv2jjn/qeFCZV/8Xg+LUTWOZGPKDsuV+N9NYqJpYiJ2BOPuC963+KuCf4CAAD//1ruFNnfAAAA"
         },
         "mode": 384
       },
