@@ -2,8 +2,6 @@
 
 This document describes the Hyper-V infrastructure for the three-node Kubernetes lab and how to build it with the included PowerShell script.
 
-Next: [Fedora install](02-fedora-install.md)
-
 ## What gets built
 
 ```mermaid
@@ -132,5 +130,3 @@ Revert removes the VMs, then the VM folders, then the NAT, then the switch. It o
 | VM does not boot the installer | Secure Boot template must be Microsoft UEFI Certificate Authority for Linux |
 | No internet from a VM | Check the static IP, gateway `10.78.32.1`, DNS and `Get-NetNat` |
 | Script stopped part way | Remove the partial VM and its folder, or run `-Revert`, then re-run |
-
-Next: [Fedora install](02-fedora-install.md)
