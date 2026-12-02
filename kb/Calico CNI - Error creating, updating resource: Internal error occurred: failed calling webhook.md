@@ -9,7 +9,7 @@
 - After configuring the Tigera Operator from Project Calico, commands like `kubectl get tigerastatus` display an error in creating / updating certain resources.
 
 ```bash
-core@kube-node-01:~$ k get tigerastatus
+core@kube-node-01:~$ kubectl get tigerastatus
 NAME                AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
 apiserver           False       False         True       22s     Error creating / updating resource: Internal error occurred: failed calling webhook "tiered-rbac.api.projectcalico.org": failed to call webhook: Post "https://calico-webhooks.calico-system.svc:443/rbac?timeout=5s": context deadline exceeded
 calico                                        True               Error creating / updating resource: Internal error occurred: failed calling webhook "tiered-rbac.api.projectcalico.org": failed to call webhook: Post "https://calico-webhooks.calico-system.svc:443/rbac?timeout=5s": context deadline exceeded
@@ -47,7 +47,7 @@ flexVolumePath: /opt/libexec/kubernetes/kubelet-plugins/volume/exec/
 5. Watch the deployment get fixed, the end result should look like this:
 
 ```bash
-core@kube-node-01:~$ k get tigerastatus
+core@kube-node-01:~$ kubectl get tigerastatus
 NAME                AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
 apiserver           True        False         False      21m     All objects available
 calico              True        False         False      16m     All objects available
