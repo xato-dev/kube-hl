@@ -30,15 +30,20 @@ storage:
       contents:
         inline: |
           [connection]
-          id=eth0
+          id=Wired connection 1
           type=ethernet
           interface-name=eth0
 
+          [ethernet]
+
           [ipv4]
           address1=10.78.32.4/24
-          dns=1.1.1.1;9.9.9.9;208.67.222.222;
           gateway=10.78.32.1
           method=manual
+
+          [ipv6]
+          addr-gen-mode=default
+          method=auto
 
     - path: /etc/chrony.conf
       mode: 0644
