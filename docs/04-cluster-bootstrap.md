@@ -10,28 +10,25 @@ The control plane endpoint is `10.78.32.4:6443`, which is node 1. Stacked etcd g
 
 ## Initialise the cluster (kube-node-01 only)
 
-Cluster settings live in [`yaml/kube-init.yaml`](../yaml/kube-init.yaml) so they are version-controlled. Copy it to the node, then run:
+The cluster is created with command-line flags for now. A config file may replace this later.
 
 ```bash
-# Dry run and investigate any issues
-sudo kubeadm init --config kube-init.yaml --dry-run
+# Initialise a dry run cluster creation & investigate any issues that show up
+sudo kubeadm init --pod-network-cidr "10.244.0.0/16" --service-dns-domain "kubernetes.internal" --control-plane-endpoint "10.78.32.4:6443" --dry-run
 
-# Initialise the cluster if there are no errors
-sudo kubeadm init --config kube-init.yaml --upload-certs
+# Initialise the cluster if no errors occur
+sudo kubeadm init --pod-network-cidr "10.244.0.0/16" --service-dns-domain "kubernetes.internal" --control-plane-endpoint "10.78.32.4:6443"
 ```
 
-Key settings from the file:
+| Flag | Value | Purpose |
+| :--- | :--- | :--- |
+| `--pod-network-cidr` | `10.244.0.0/16` | Pod IP range handed to the CNI |
+| `--service-dns-domain` | `kubernetes.internal` | Cluster DNS domain (instead of `cluster.local`) |
+| `--control-plane-endpoint` | `10.78.32.4:6443` | Address that nodes use to reach the API server |
 
-| Setting | Value |
-| :--- | :--- |
-| Control plane endpoint | `10.78.32.4:6443` |
-| Pod subnet | `10.244.0.0/16` |
-| Service subnet | `10.96.0.0/12` |
-| Cluster DNS domain | `kubernetes.internal` |
-| Cgroup driver | `systemd` |
-| CRI socket | `unix:///var/run/crio/crio.sock` |
-| Control plane taint | Removed (`taints: null`), so workloads can run on every node |
-| Kubelet serving certificates | Requested through the API (`serverTLSBootstrap: true`) |
+Other settings use the kubeadm defaults, such as the service subnet (`10.96.0.0/12`) and the systemd cgroup driver. kubeadm detects CRI-O as the container runtime because it is the only one installed.
+
+Save the `kubeadm join` commands printed at the end of a successful run.
 
 ## Configure kubectl
 
@@ -41,16 +38,13 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-## Approve kubelet serving certificates
+## Allow workloads on the control plane
 
-Because `serverTLSBootstrap` is on, each kubelet requests a serving certificate that must be approved. Until then, `kubectl logs` and `kubectl exec` fail.
+All three nodes are control plane and worker nodes, but kubeadm taints control plane nodes so that normal pods do not run on them. Remove the taint:
 
 ```bash
-kubectl get csr
-kubectl certificate approve <csr-name>
+kubectl taint nodes --all node-role.kubernetes.io/control-plane-
 ```
-
-Repeat after each new node joins.
 
 ## Confirm the cluster
 
@@ -87,9 +81,7 @@ Complete [Fedora install](02-fedora-install.md) and [Kubernetes node prep](03-ku
      --control-plane --certificate-key <certificate-key>
    ```
 
-4. Approve the new node's certificate requests (see above).
-
-5. Joined control plane nodes get the control plane taint, so remove it to allow workloads:
+4. Joined control plane nodes get the control plane taint, so remove it again to allow workloads:
 
    ```bash
    kubectl taint nodes --all node-role.kubernetes.io/control-plane-
