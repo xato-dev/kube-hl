@@ -107,7 +107,9 @@ sudo systemctl enable --now keepalived.service
 
 3. Verify the configuration
 
-4. Start and Enable the service
+4. Enable SELinux Boolean Values for HAProxy
+
+5. Start and Enable the service
 
 ```bash
 sudo mv /etc/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg.bck
@@ -117,11 +119,9 @@ sudo mv /etc/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg.bck
 global
     log         stdout format raw local0
     chroot      /var/lib/haproxy
-    pidfile     /var/run/haproxy.pid
     maxconn     4000
     user        haproxy
     group       haproxy
-    daemon
     stats socket /var/lib/haproxy/stats
     ssl-default-bind-ciphers PROFILE=SYSTEM
     ssl-default-server-ciphers PROFILE=SYSTEM
@@ -160,6 +160,10 @@ backend apiserverbackend
 
 ```bash
 haproxy -c -f /etc/haproxy/haproxy.cfg
+```
+
+```bash
+sudo setsebool -P haproxy_connect_any 1
 ```
 
 ```bash
