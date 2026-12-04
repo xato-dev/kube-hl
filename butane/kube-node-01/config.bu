@@ -78,6 +78,14 @@ storage:
           overlay
           br_netfilter
 
+    - path: /etc/hosts
+      mode: 0644
+      append:
+        - inline: |
+            10.78.32.4  kube-node-01.compute.internal
+            10.78.32.5  kube-node-02.compute.internal
+            10.78.32.6  kube-node-03.compute.internal
+
   links:
     - path: /etc/localtime
       target: ../usr/share/zoneinfo/Europe/London
